@@ -1,0 +1,23 @@
+{
+  "name": "akos-movement-log",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/stage-worker.mjs",
+    "start": "vite preview",
+    "test": "npm run build && node --test tests/rendered-html.test.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.0.4",
+    "vite": "8.1.5"
+  },
+  "type": "module"
+}
