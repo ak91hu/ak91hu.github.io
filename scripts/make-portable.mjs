@@ -22,9 +22,11 @@ if (/(^|[;}])\s*export\s|\bimport\.meta\b/.test(javascript)) {
   throw new Error("The production bundle still requires module loading and cannot be made portable.");
 }
 
+const inlineScript = `<script>\n${javascript.replaceAll("</script", "<\\/script")}\n</script>`;
 html = html
   .replace(styleTag[0], () => `<style>\n${css}\n</style>`)
-  .replace(scriptTag[0], () => `<script>\n${javascript.replaceAll("</script", "<\\/script")}\n</script>`);
+  .replace(scriptTag[0], "")
+  .replace("</body>", () => `  ${inlineScript}\n  </body>`);
 
 await writeFile(htmlPath, html, "utf8");
 await writeFile(resolve(clientDirectory, ".nojekyll"), "", "utf8");

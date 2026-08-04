@@ -15,6 +15,13 @@ test("production dashboard is self-contained for direct file opening", async () 
   assert.match(html, /Download PNG/);
   assert.match(html, /<style>/);
   assert.match(html, /<script>\s*var /);
+  assert.ok(
+    html.indexOf('<div id="root"></div>') < html.indexOf("<script>"),
+    "the app script must execute after its root element exists",
+  );
+  const inlineScript = html.match(/<script>\s*([\s\S]*?)<\/script>\s*<\/body>/);
+  assert.ok(inlineScript, "expected the portable app script at the end of body");
+  assert.doesNotThrow(() => new Function(inlineScript[1]));
   assert.doesNotMatch(html.slice(0, html.indexOf("<script>")), /type="module"|<link[^>]+rel="stylesheet"/);
   assert.doesNotMatch(html, /(?:src|href)="\.\/assets\//);
   await access(new URL("dist/client/.nojekyll", root));
