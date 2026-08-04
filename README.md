@@ -29,6 +29,10 @@ Ten ready-to-post 1080×1350 PNG cards are generated in `public/cards` and copie
 
 Run `npm run cards` to regenerate them from `app/activity-data.json`. Suggested Reddit titles and captions are in `public/cards/README.txt`.
 
+## GitHub Pages
+
+Push the `main` branch to `ak91hu/ak91hu.github.io`. The included GitHub Actions workflow builds, verifies, and publishes `dist/client` to the root GitHub Pages site.
+
 ## Rebuild the analysis
 
 Python 3 is required. Pass the path to a Strava export ZIP:
