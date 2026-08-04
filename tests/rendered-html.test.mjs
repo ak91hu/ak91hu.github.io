@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile, readdir } from "node:fs/promises";
+import { access, readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 
 const root = new URL("../", import.meta.url);
@@ -17,6 +17,7 @@ test("production dashboard is self-contained for direct file opening", async () 
   assert.match(html, /<script>\s*var /);
   assert.doesNotMatch(html.slice(0, html.indexOf("<script>")), /type="module"|<link[^>]+rel="stylesheet"/);
   assert.doesNotMatch(html, /(?:src|href)="\.\/assets\//);
+  await access(new URL("dist/client/.nojekyll", root));
 });
 
 test("analysis output is internally consistent and privacy-safe", async () => {

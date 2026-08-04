@@ -27,4 +27,5 @@ html = html
   .replace(scriptTag[0], () => `<script>\n${javascript.replaceAll("</script", "<\\/script")}\n</script>`);
 
 await writeFile(htmlPath, html, "utf8");
+await writeFile(resolve(clientDirectory, ".nojekyll"), "", "utf8");
 console.log(`Portable dashboard written to ${htmlPath}`);
