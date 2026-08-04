@@ -285,6 +285,78 @@ def main() -> None:
         "longest_streak_days": longest_streak,
     }
 
+    def activity_detail(activity: dict) -> dict:
+        pace_sec_km = (
+            activity["moving_h"] * 3600 / activity["distance_km"]
+            if activity["sport"] == "Run" and activity["distance_km"] > 0
+            else None
+        )
+        return {
+            "id": activity["id"],
+            "date": activity["date"].date().isoformat(),
+            "started_local": activity["date"].isoformat(timespec="minutes"),
+            "weekday": activity["date"].strftime("%A"),
+            "name": activity["name"],
+            "sport": activity["sport"],
+            "distance_km": round(activity["distance_km"], 2),
+            "moving_h": round(activity["moving_h"], 3),
+            "elapsed_h": round(activity["elapsed_h"], 3),
+            "pace_sec_km": round_or_none(pace_sec_km, 0),
+            "elevation_m": round(activity["elevation_m"]),
+            "calories": round(activity["calories"]),
+            "avg_hr": round_or_none(activity["avg_hr"], 0),
+            "max_hr": round_or_none(activity["max_hr"], 0),
+            "effort": round_or_none(activity["effort"], 0),
+            "temp_c": round_or_none(activity["temp_c"], 1),
+            "humidity_pct": round_or_none(activity["humidity_pct"], 0),
+            "wind_mps": round_or_none(activity["wind_mps"], 1),
+            "condition": activity["condition"] or None,
+        }
+
+    half_marathon_runs = [
+        activity for activity in activities
+        if activity["sport"] == "Run" and activity["distance_km"] >= 21.0975
+    ]
+    saturday_half_dates = sorted({
+        activity["date"].date() for activity in half_marathon_runs
+        if activity["date"].weekday() == 5
+    })
+    saturday_streak = current_saturday_streak = 0
+    previous_saturday = None
+    for half_date in saturday_half_dates:
+        current_saturday_streak = (
+            current_saturday_streak + 1
+            if previous_saturday and half_date - previous_saturday == timedelta(days=7)
+            else 1
+        )
+        saturday_streak = max(saturday_streak, current_saturday_streak)
+        previous_saturday = half_date
+
+    fastest_half = min(
+        half_marathon_runs,
+        key=lambda activity: activity["moving_h"] / activity["distance_km"],
+    )
+    longest_half = max(half_marathon_runs, key=lambda activity: activity["distance_km"])
+    warmest_half = max(
+        (activity for activity in half_marathon_runs if activity["temp_c"] is not None),
+        key=lambda activity: activity["temp_c"],
+    )
+    half_marathons = {
+        "definition": "Runs of at least the official half-marathon distance of 21.0975 km.",
+        "count": len(half_marathon_runs),
+        "total_distance_km": round(sum(activity["distance_km"] for activity in half_marathon_runs), 1),
+        "total_moving_h": round(sum(activity["moving_h"] for activity in half_marathon_runs), 1),
+        "total_elevation_m": round(sum(activity["elevation_m"] for activity in half_marathon_runs)),
+        "total_calories": round(sum(activity["calories"] for activity in half_marathon_runs)),
+        "first_date": half_marathon_runs[0]["date"].date().isoformat(),
+        "last_date": half_marathon_runs[-1]["date"].date().isoformat(),
+        "saturday_streak": saturday_streak,
+        "fastest": activity_detail(fastest_half),
+        "longest": activity_detail(longest_half),
+        "warmest": activity_detail(warmest_half),
+        "events": [activity_detail(activity) for activity in half_marathon_runs],
+    }
+
     report = {
         "profile": {"first_name": "Ákos", "home_region": "Tatabánya, Hungary"},
         "coverage": {
@@ -301,6 +373,7 @@ def main() -> None:
         "recent_12_months": period_summary(recent_start, latest),
         "previous_12_months": period_summary(prior_start, recent_start - timedelta(seconds=1)),
         "records": records,
+        "half_marathons": half_marathons,
         "weekly": weekly,
         "weather": {
             "run_buckets": weather_run,
@@ -335,21 +408,7 @@ def main() -> None:
             "air_history_note": "CAMS European air-quality reanalysis is available from 2013 at roughly 11 km resolution, but this dashboard does not claim route-level exposure without exact activity-to-grid matching.",
             "air_history_source": "https://open-meteo.com/en/docs/air-quality-api",
         },
-        "activities": [
-            {
-                "id": a["id"],
-                "date": a["date"].date().isoformat(),
-                "name": a["name"],
-                "sport": a["sport"],
-                "distance_km": round(a["distance_km"], 2),
-                "moving_h": round(a["moving_h"], 2),
-                "elevation_m": round(a["elevation_m"]),
-                "avg_hr": round_or_none(a["avg_hr"], 0),
-                "effort": round_or_none(a["effort"], 0),
-                "temp_c": round_or_none(a["temp_c"], 1),
-            }
-            for a in reversed(activities)
-        ],
+        "activities": [activity_detail(activity) for activity in reversed(activities)],
     }
 
     OUTPUT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

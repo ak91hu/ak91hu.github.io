@@ -1,22 +1,22 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 
 const root = new URL("../", import.meta.url);
 
-test("production build contains the dashboard shell and social preview", async () => {
-  const [html, css, script] = await Promise.all([
-    readFile(new URL("dist/client/index.html", root), "utf8"),
-    readFile(new URL("dist/client/assets/" + (await findAsset(".css")), root), "utf8"),
-    readFile(new URL("dist/client/assets/" + (await findAsset(".js")), root), "utf8"),
-  ]);
+test("production dashboard is self-contained for direct file opening", async () => {
+  const html = await readFile(new URL("dist/client/index.html", root), "utf8");
 
   assert.match(html, /<title>Ákos \/ Movement Log<\/title>/);
   assert.match(html, /<div id="root"><\/div>/);
   assert.match(html, /og\.png/);
-  assert.match(css, /--lime:\s*#b7ff3c/);
-  assert.match(script, /23,956/);
-  assert.match(script, /Download PNG/);
+  assert.match(html, /--lime:\s*#b7ff3c/);
+  assert.match(html, /23,956/);
+  assert.match(html, /Download PNG/);
+  assert.match(html, /<style>/);
+  assert.match(html, /<script>\s*var /);
+  assert.doesNotMatch(html.slice(0, html.indexOf("<script>")), /type="module"|<link[^>]+rel="stylesheet"/);
+  assert.doesNotMatch(html, /(?:src|href)="\.\/assets\//);
 });
 
 test("analysis output is internally consistent and privacy-safe", async () => {
@@ -27,10 +27,27 @@ test("analysis output is internally consistent and privacy-safe", async () => {
   assert.equal(data.coverage.first_activity, "2022-03-19");
   assert.equal(data.coverage.last_activity, "2026-08-02");
   assert.ok(data.weather.run_buckets.length >= 4);
+  assert.equal(data.half_marathons.count, 7);
+  assert.equal(data.half_marathons.saturday_streak, 5);
+  assert.equal(data.half_marathons.events.length, 7);
+  assert.ok(data.half_marathons.events.every((activity) => activity.distance_km >= 21.0975));
 
   const serialized = JSON.stringify(data).toLowerCase();
   assert.doesNotMatch(serialized, /@/);
   assert.doesNotMatch(serialized, /latitude|longitude|polyline|start_latlng/);
+});
+
+test("ten detailed social cards are ready for upload", async () => {
+  const directory = new URL("dist/client/cards/", root);
+  const files = (await readdir(directory)).filter((file) => file.endsWith(".png")).sort();
+  assert.equal(files.length, 10);
+
+  for (const file of files) {
+    const image = await readFile(new URL(file, directory));
+    assert.deepEqual([...image.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
+    assert.equal(image.readUInt32BE(16), 1080);
+    assert.equal(image.readUInt32BE(20), 1350);
+  }
 });
 
 test("worker serves assets and falls back to the SPA shell", async () => {
@@ -57,11 +74,3 @@ test("worker serves assets and falls back to the SPA shell", async () => {
   assert.equal(response.status, 200);
   assert.deepEqual(requested, ["/performance", "/index.html"]);
 });
-
-async function findAsset(suffix) {
-  const { readdir } = await import("node:fs/promises");
-  const assets = await readdir(new URL("dist/client/assets/", root));
-  const match = assets.find((entry) => entry.endsWith(suffix));
-  assert.ok(match, `expected a built ${suffix} asset`);
-  return match;
-}

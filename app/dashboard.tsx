@@ -16,7 +16,7 @@ type Activity = {
   temp_c: number | null;
 };
 
-type CardKind = "lifetime" | "big-day" | "heat";
+type CardKind = "lifetime" | "half-marathon" | "big-day" | "heat";
 type CardRatio = "portrait" | "landscape";
 
 const data = activityData;
@@ -36,6 +36,16 @@ function formatPace(value: number | null) {
   const mins = Math.floor(value);
   const secs = Math.round((value - mins) * 60);
   return `${mins}:${secs.toString().padStart(2, "0")}`;
+}
+
+function formatPaceSeconds(value: number | null) {
+  if (value === null) return "—";
+  return `${Math.floor(value / 60)}:${String(Math.round(value % 60)).padStart(2, "0")}`;
+}
+
+function formatDuration(value: number) {
+  const minutes = Math.round(value * 60);
+  return `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, "0")}`;
 }
 
 function delta(current: number, previous: number) {
@@ -128,7 +138,13 @@ function drawShareCard(canvas: HTMLCanvasElement, kind: CardKind, ratio: CardRat
   let foot = "929 ACTIVITIES  /  184,721 M UP  /  1,469 HOURS";
   let accent = lime;
 
-  if (kind === "big-day") {
+  if (kind === "half-marathon") {
+    headline = "7";
+    unit = "HM+ RUNS";
+    descriptor = "HALF-MARATHON ERA / 71 DAYS";
+    foot = "152.5 KM  /  16.7 HOURS  /  FIVE SATURDAYS";
+    accent = coral;
+  } else if (kind === "big-day") {
     headline = "238.5";
     unit = "KM";
     descriptor = "LONGEST RIDE / 05 JUL 2025";
@@ -195,6 +211,7 @@ function ShareStudio() {
 
   const captions: Record<CardKind, string> = {
     lifetime: "23,956 km across 929 activities. Four years of showing up. 🚴‍♂️🏃‍♂️ #endurance #strava",
+    "half-marathon": "Seven half-marathon+ runs in 71 days — including five consecutive Saturdays. 152.5 km of long-run work. 🏃‍♂️ #halfmarathon #strava",
     "big-day": "238.5 km, door to door — my longest ride yet. The kind of day that quietly redraws your limits. 🚴‍♂️",
     heat: "My Strava archive says running above 22°C costs me about 34 sec/km versus cool conditions. Heat tax is real. 🥵",
   };
@@ -220,9 +237,9 @@ function ShareStudio() {
         <div>
           <span className="control-label">Story</span>
           <div className="segmented" role="group" aria-label="Choose card story">
-            {(["lifetime", "big-day", "heat"] as CardKind[]).map((item) => (
+            {(["lifetime", "half-marathon", "big-day", "heat"] as CardKind[]).map((item) => (
               <button key={item} className={kind === item ? "active" : ""} onClick={() => setKind(item)}>
-                {item === "lifetime" ? "Lifetime" : item === "big-day" ? "Big day" : "Heat tax"}
+                {item === "lifetime" ? "Lifetime" : item === "half-marathon" ? "Half marathons" : item === "big-day" ? "Big day" : "Heat tax"}
               </button>
             ))}
           </div>
@@ -282,12 +299,26 @@ export default function Dashboard() {
   const hot = data.weather.run_buckets.find((bucket) => bucket.label.startsWith("Hot"));
   const cool = data.weather.run_buckets.find((bucket) => bucket.label.startsWith("Cool"));
   const heatCost = hot?.pace_min_km && cool?.pace_min_km ? Math.round((hot.pace_min_km - cool.pace_min_km) * 60) : 0;
+  const halfMarathons = data.half_marathons;
+  const staticCards = [
+    ["01-four-years-in-motion.png", "Four years in motion"],
+    ["02-annual-distance-arc.png", "Annual distance arc"],
+    ["03-discipline-mix.png", "Discipline mix"],
+    ["04-half-marathon-era.png", "Half-marathon era"],
+    ["05-five-saturdays.png", "Five Saturdays"],
+    ["06-half-marathon-ledger.png", "Complete HM+ ledger"],
+    ["07-fastest-half-marathon.png", "Fastest half-marathon+"],
+    ["08-record-days.png", "Record days"],
+    ["09-heat-tax.png", "Heat tax"],
+    ["10-running-shift.png", "2026 running shift"],
+  ];
 
   return (
     <main>
       <header className="topbar">
         <a className="brand" href="#top" aria-label="Movement Log home"><span>Á</span> MOVEMENT LOG</a>
         <nav aria-label="Dashboard sections">
+          <a href="#half-marathons">Half marathons</a>
           <a href="#progress">Progress</a>
           <a href="#conditions">Conditions</a>
           <a href="#activities">Activities</a>
@@ -298,12 +329,12 @@ export default function Dashboard() {
 
       <section className="hero" id="top">
         <div className="hero-copy">
-          <span className="eyebrow">Archive decoded · Tatabánya, HU</span>
+          <span className="eyebrow">7 half-marathon+ runs · Tatabánya, HU</span>
           <h1>Four years<br />in motion.</h1>
           <p className="hero-deck">A private, evidence-led view of Ákos’s cycling, running and hiking performance — with weather, air and traffic context.</p>
           <div className="hero-proof">
             <span><i /> 929 activities verified</span>
-            <span>Updated 02 Aug 2026</span>
+            <span>Half-marathon era · May—Aug 2026</span>
           </div>
         </div>
         <div className="hero-number">
@@ -342,8 +373,35 @@ export default function Dashboard() {
 
       <section className="narrative-strip">
         <span className="strip-index">01</span>
-        <p><strong>2026 is a transition, not a collapse.</strong> Running has already reached <em>305 km</em> this year — nearly double all of 2025 — while ride volume has intentionally stepped back.</p>
-        <span className="strip-marker">RUN ↑ 79%</span>
+        <p><strong>2026 became the half-marathon era.</strong> Seven runs reached at least <em>21.0975 km</em>, including five consecutive Saturdays and a 18–19 July double.</p>
+        <span className="strip-marker">7 HM+ · 152.5 KM</span>
+      </section>
+
+      <section className="section half-section" id="half-marathons">
+        <SectionHeading kicker="2026 breakthrough" title="Seven half-marathons. One unmistakable block." note="Official threshold: runs of at least 21.0975 km. Metrics use Strava moving time." />
+        <div className="half-feature">
+          <article className="half-score">
+            <span className="eyebrow">Half-marathon+ runs</span>
+            <strong>{halfMarathons.count}</strong>
+            <h3>{oneDecimal.format(halfMarathons.total_distance_km)} km in 71 days</h3>
+            <p>{oneDecimal.format(halfMarathons.total_moving_h)} moving hours · {number.format(halfMarathons.total_calories)} kcal · {halfMarathons.saturday_streak} consecutive Saturdays</p>
+            <div className="half-callout"><span>Fastest HM+ pace</span><b>{formatPaceSeconds(halfMarathons.fastest.pace_sec_km)}/km</b><small>{halfMarathons.fastest.distance_km.toFixed(2)} km · {formatDate(halfMarathons.fastest.date)}</small></div>
+          </article>
+          <article className="half-ledger">
+            <div className="half-row half-head"><span>Date</span><span>KM</span><span>Time</span><span>Pace</span><span>HR</span><span>Temp</span><span>Effort</span></div>
+            {halfMarathons.events.map((event) => (
+              <div className="half-row" key={event.id}>
+                <strong>{formatDate(event.date, false)}</strong>
+                <b>{event.distance_km.toFixed(2)}</b>
+                <span>{formatDuration(event.moving_h)}</span>
+                <span>{formatPaceSeconds(event.pace_sec_km)}</span>
+                <span>{event.avg_hr}/{event.max_hr}</span>
+                <span>{event.temp_c}°</span>
+                <em>{event.effort}</em>
+              </div>
+            ))}
+          </article>
+        </div>
       </section>
 
       <section className="section" id="progress">
@@ -489,7 +547,16 @@ export default function Dashboard() {
       </section>
 
       <section className="section share-section" id="share">
-        <SectionHeading kicker="Share studio" title="Turn the work into a story." note="Choose a finding, pick a format, and download a privacy-safe PNG for Instagram or Reddit." />
+        <SectionHeading kicker="Share studio" title="Ten cards, ready to post." note="Download a ready-made 1080×1350 PNG below, or create an extra custom-format card." />
+        <div className="static-card-grid">
+          {staticCards.map(([file, title], index) => (
+            <article className="static-card" key={file}>
+              <img src={`./cards/${file}`} alt={`${title} performance card`} loading={index < 2 ? "eager" : "lazy"} />
+              <div><span>{String(index + 1).padStart(2, "0")}</span><strong>{title}</strong><a href={`./cards/${file}`} download>Download PNG ↓</a></div>
+            </article>
+          ))}
+        </div>
+        <SectionHeading kicker="Custom card" title="Make one more." note="Choose a finding and format; the generated PNG remains privacy-safe." />
         <ShareStudio />
       </section>
 

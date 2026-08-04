@@ -21,6 +21,14 @@ npm test
 
 The static client is written to `dist/client`; the Sites worker is written to `dist/server/index.js`.
 
+The production `dist/client/index.html` is self-contained, so it can also be opened directly by double-clicking it. Its static card images remain in the adjacent `cards` folder.
+
+## Social cards
+
+Ten ready-to-post 1080×1350 PNG cards are generated in `public/cards` and copied to `dist/client/cards` during the build. The set includes a complete half-marathon ledger, five-consecutive-Saturdays timeline, fastest half-marathon pace, annual volume, discipline mix, heat analysis, record days, and the 2026 running shift.
+
+Run `npm run cards` to regenerate them from `app/activity-data.json`. Suggested Reddit titles and captions are in `public/cards/README.txt`.
+
 ## Rebuild the analysis
 
 Python 3 is required. Pass the path to a Strava export ZIP:
