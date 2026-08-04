@@ -10,7 +10,7 @@ test("production dashboard is self-contained for direct file opening", async () 
   assert.match(html, /<title>Ákos \/ Movement Log<\/title>/);
   assert.match(html, /<div id="root"><\/div>/);
   assert.match(html, /og\.png/);
-  assert.match(html, /--lime:\s*#b7ff3c/);
+  assert.match(html, /--lime:\s*#78a79a/);
   assert.match(html, /23,956/);
   assert.match(html, /Download PNG/);
   assert.match(html, /<style>/);
@@ -29,6 +29,7 @@ test("production dashboard is self-contained for direct file opening", async () 
 
 test("analysis output is internally consistent and privacy-safe", async () => {
   const data = JSON.parse(await readFile(new URL("app/activity-data.json", root), "utf8"));
+  const routes = JSON.parse(await readFile(new URL("app/route-data.json", root), "utf8"));
 
   assert.equal(data.totals.activities, 929);
   assert.equal(data.totals.distance_km, 23956.3);
@@ -43,12 +44,17 @@ test("analysis output is internally consistent and privacy-safe", async () => {
   const serialized = JSON.stringify(data).toLowerCase();
   assert.doesNotMatch(serialized, /@/);
   assert.doesNotMatch(serialized, /latitude|longitude|polyline|start_latlng/);
+  assert.equal(routes.half_marathons.length, 7);
+  assert.ok(routes.coverage.routes_parsed >= 900);
+  assert.ok(routes.favorite_routes.length >= 3);
+  assert.ok(routes.half_marathons.every((activity) => activity.path.length > 20));
+  assert.doesNotMatch(JSON.stringify(routes).toLowerCase(), /latitude|longitude|start_latlng/);
 });
 
-test("ten detailed social cards are ready for upload", async () => {
+test("twenty detailed performance cards are ready for download", async () => {
   const directory = new URL("dist/client/cards/", root);
   const files = (await readdir(directory)).filter((file) => file.endsWith(".png")).sort();
-  assert.equal(files.length, 10);
+  assert.equal(files.length, 20);
 
   for (const file of files) {
     const image = await readFile(new URL(file, directory));

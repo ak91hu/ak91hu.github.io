@@ -1,0 +1,213 @@
+{
+  "generated_at": "2026-08-04T09:21:16.756Z",
+  "methodology": {
+    "spatial_match": "Each selected activity is matched to a 0.1-degree rounded activity-area grid, appropriate to the 9–11 km source grids.",
+    "temporal_match": "Hourly values are averaged over the activity's local start-to-finish window; precipitation is summed and gust/AQI peaks are retained.",
+    "limitation": "Modelled historical conditions are context, not on-body or roadside sensor measurements. Historical traffic was not inferred without a reliable licensed source."
+  },
+  "sources": {
+    "weather": "https://open-meteo.com/en/docs/historical-weather-api",
+    "air_quality": "https://open-meteo.com/en/docs/air-quality-api",
+    "air_model": "CAMS European air-quality model via Open-Meteo"
+  },
+  "coverage": {
+    "selected_activities": 8,
+    "api_weather_activities": 0,
+    "api_air_quality_activities": 0,
+    "archive_weather_observations": 635
+  },
+  "half_marathon_summary": {
+    "events": 7,
+    "temperature_range_c": [
+      13.8,
+      22.2
+    ],
+    "european_aqi_range": null
+  },
+  "activities": [
+    {
+      "id": "18617703394",
+      "date": "2026-05-23",
+      "name": "Meleg, szomjúság 🥰",
+      "sport": "Run",
+      "distance_km": 21.82,
+      "moving_h": 2.422,
+      "pace_sec_km": 400,
+      "effort": 453,
+      "query_area_precision": "activity area rounded to a 0.1-degree grid",
+      "weather": {
+        "source": "Strava export activity metadata",
+        "temperature_mean_c": 13.9,
+        "apparent_temperature_mean_c": null,
+        "humidity_mean_pct": 82,
+        "precipitation_mm": null,
+        "wind_speed_mean_kmh": 10.1,
+        "wind_gust_max_kmh": null,
+        "condition": "1.0"
+      },
+      "air_quality": null,
+      "api_status": "offline fallback"
+    },
+    {
+      "id": "19171516549",
+      "date": "2026-07-04",
+      "name": "Július félmaraton #1",
+      "sport": "Run",
+      "distance_km": 23.45,
+      "moving_h": 2.518,
+      "pace_sec_km": 387,
+      "effort": 356,
+      "query_area_precision": "activity area rounded to a 0.1-degree grid",
+      "weather": {
+        "source": "Strava export activity metadata",
+        "temperature_mean_c": 15.7,
+        "apparent_temperature_mean_c": null,
+        "humidity_mean_pct": 70,
+        "precipitation_mm": null,
+        "wind_speed_mean_kmh": 10.1,
+        "wind_gust_max_kmh": null,
+        "condition": "1.0"
+      },
+      "air_quality": null,
+      "api_status": "offline fallback"
+    },
+    {
+      "id": "19265754728",
+      "date": "2026-07-11",
+      "name": "Heti félmaraton",
+      "sport": "Run",
+      "distance_km": 21.55,
+      "moving_h": 2.376,
+      "pace_sec_km": 397,
+      "effort": 430,
+      "query_area_precision": "activity area rounded to a 0.1-degree grid",
+      "weather": {
+        "source": "Strava export activity metadata",
+        "temperature_mean_c": 18.8,
+        "apparent_temperature_mean_c": null,
+        "humidity_mean_pct": 80,
+        "precipitation_mm": null,
+        "wind_speed_mean_kmh": 2.5,
+        "wind_gust_max_kmh": null,
+        "condition": "1.0"
+      },
+      "air_quality": null,
+      "api_status": "offline fallback"
+    },
+    {
+      "id": "19358826493",
+      "date": "2026-07-18",
+      "name": "Huh háh heh 🥵🏃‍♂️",
+      "sport": "Run",
+      "distance_km": 21.41,
+      "moving_h": 2.322,
+      "pace_sec_km": 390,
+      "effort": 453,
+      "query_area_precision": "activity area rounded to a 0.1-degree grid",
+      "weather": {
+        "source": "Strava export activity metadata",
+        "temperature_mean_c": 22.1,
+        "apparent_temperature_mean_c": null,
+        "humidity_mean_pct": 86,
+        "precipitation_mm": null,
+        "wind_speed_mean_kmh": 7.6,
+        "wind_gust_max_kmh": null,
+        "condition": "2.0"
+      },
+      "air_quality": null,
+      "api_status": "offline fallback"
+    },
+    {
+      "id": "19371520164",
+      "date": "2026-07-19",
+      "name": "Morning Run",
+      "sport": "Run",
+      "distance_km": 21.32,
+      "moving_h": 2.302,
+      "pace_sec_km": 389,
+      "effort": 326,
+      "query_area_precision": "activity area rounded to a 0.1-degree grid",
+      "weather": {
+        "source": "Strava export activity metadata",
+        "temperature_mean_c": 20.8,
+        "apparent_temperature_mean_c": null,
+        "humidity_mean_pct": 83,
+        "precipitation_mm": null,
+        "wind_speed_mean_kmh": 6.8,
+        "wind_gust_max_kmh": null,
+        "condition": "3.0"
+      },
+      "air_quality": null,
+      "api_status": "offline fallback"
+    },
+    {
+      "id": "19454376326",
+      "date": "2026-07-25",
+      "name": "Morning Run",
+      "sport": "Run",
+      "distance_km": 21.69,
+      "moving_h": 2.396,
+      "pace_sec_km": 398,
+      "effort": 375,
+      "query_area_precision": "activity area rounded to a 0.1-degree grid",
+      "weather": {
+        "source": "Strava export activity metadata",
+        "temperature_mean_c": 13.8,
+        "apparent_temperature_mean_c": null,
+        "humidity_mean_pct": 81,
+        "precipitation_mm": null,
+        "wind_speed_mean_kmh": 2.5,
+        "wind_gust_max_kmh": null,
+        "condition": "1.0"
+      },
+      "air_quality": null,
+      "api_status": "offline fallback"
+    },
+    {
+      "id": "19551086742",
+      "date": "2026-08-01",
+      "name": "Morning Run",
+      "sport": "Run",
+      "distance_km": 21.28,
+      "moving_h": 2.39,
+      "pace_sec_km": 404,
+      "effort": 455,
+      "query_area_precision": "activity area rounded to a 0.1-degree grid",
+      "weather": {
+        "source": "Strava export activity metadata",
+        "temperature_mean_c": 22.2,
+        "apparent_temperature_mean_c": null,
+        "humidity_mean_pct": 69,
+        "precipitation_mm": null,
+        "wind_speed_mean_kmh": 3.2,
+        "wind_gust_max_kmh": null,
+        "condition": "1.0"
+      },
+      "air_quality": null,
+      "api_status": "offline fallback"
+    },
+    {
+      "id": "18993999976",
+      "date": "2026-06-20",
+      "name": "Meleg van! 🥵🥵🥵",
+      "sport": "Run",
+      "distance_km": 17.29,
+      "moving_h": 1.964,
+      "pace_sec_km": 409,
+      "effort": 514,
+      "query_area_precision": "activity area rounded to a 0.1-degree grid",
+      "weather": {
+        "source": "Strava export activity metadata",
+        "temperature_mean_c": 21,
+        "apparent_temperature_mean_c": null,
+        "humidity_mean_pct": 88,
+        "precipitation_mm": null,
+        "wind_speed_mean_kmh": 5.8,
+        "wind_gust_max_kmh": null,
+        "condition": "1.0"
+      },
+      "air_quality": null,
+      "api_status": "offline fallback"
+    }
+  ]
+}

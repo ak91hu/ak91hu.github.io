@@ -1,51 +1,64 @@
-ÁKOS / MOVEMENT LOG — SOCIAL CARDS
+ÁKOS · PERFORMANCE REPORT — 20 SHARE CARDS
 
-Ready for a Reddit gallery or Instagram carousel. Recommended order:
-1. 01-four-years-in-motion.png — FOUR YEARS IN MOTION
-2. 02-annual-distance-arc.png — ANNUAL DISTANCE ARC
-3. 03-discipline-mix.png — DISCIPLINE MIX
-4. 04-half-marathon-era.png — HALF-MARATHON ERA
-5. 05-five-saturdays.png — FIVE SATURDAYS
-6. 06-half-marathon-ledger.png — HALF-MARATHON LEDGER
-7. 07-fastest-half-marathon.png — FASTEST HALF-MARATHON
-8. 08-record-days.png — RECORD DAYS
-9. 09-heat-tax.png — HEAT TAX
-10. 10-running-shift.png — RUNNING SHIFT
+All files are 1080 × 1350 PNGs. Captions below are factual summaries from the Strava export.
+Route drawings preserve each recorded track's shape but are normalized and contain no published latitude/longitude.
 
-Suggested Reddit title:
-I analysed 929 Strava activities — 23,956 km, a 238 km ride, and my 2026 half-marathon era
+01. Archive summary
+929 activities across 4.4 years: 23,956 km, 1,469 moving hours and 184,721 metres climbed.
 
-Suggested caption:
-Four years of Strava data, analysed. The big shift in 2026: seven half-marathon+ runs in 71 days, including five consecutive Saturdays. Swipe for the full ledger, pace, heart rate, temperature, records and training trends. All cards exclude GPS traces and home coordinates.
+02. Year-by-year distance
+Annual distance climbed from 3,400 km in 2022 to 8,524 km in 2024; 2026 is a partial year and increasingly run-led.
 
-CARD CAPTIONS
+03. Discipline mix
+Cycling accounts for 22,224 km, while 52 runs now include seven half-marathon-distance efforts.
 
-1. FOUR YEARS IN MOTION
-23,956 km across 929 Strava activities — and 2026 became my half-marathon era.
+04. Running transition
+Running rose to 305 km by 2 August 2026, including 152.5 km of half-marathon-distance runs.
 
-2. ANNUAL DISTANCE ARC
-The archive peaked at 8,524 km in 2024. In 2026, the focus shifted from cycling volume to running depth.
+05. Half-marathon summary
+Seven half-marathon-distance runs total 152.5 km and 16.7 hours, with five consecutive Saturdays in July–August.
 
-3. DISCIPLINE MIX
-Cycling built the base: 22,224 km. Running now supplies the new challenge, led by seven half-marathon+ efforts.
+06. Half-marathon route atlas
+The true normalized traces of all seven half-marathon-distance runs, labelled with date, distance and pace.
 
-4. HALF-MARATHON ERA
-Seven runs at or beyond 21.0975 km in 71 days: 152.5 km, 16.7 hours and 12,690 calories.
+07. Half-marathon ledger
+A row-by-row view of the seven runs: distance, moving time, pace, average heart rate and recorded temperature.
 
-5. FIVE SATURDAYS
-Five consecutive Saturdays, five half-marathon+ runs — with a sixth one added on Sunday 19 July.
+08. Five-Saturday block
+From 4 July to 1 August: five consecutive Saturday half-marathon-distance runs, 109.4 km at a narrow 6:27–6:44/km pace range.
 
-6. HALF-MARATHON LEDGER
-Every half-marathon+ run in the archive, with distance, moving time, pace, heart rate, temperature and relative effort.
+09. Fastest half marathon
+4 July 2026: 23.45 km at 6:27/km, the fastest and longest run in the half-marathon series.
 
-7. FASTEST HALF-MARATHON
-My fastest half-marathon+ pace was 6:27/km across 23.45 km on 4 July 2026.
+10. Pace and heart rate
+The seven half marathons cluster tightly in pace despite average heart rate ranging from 146 to 156 bpm.
 
-8. RECORD DAYS
-A 238.5 km longest ride, a 1,448 m biggest climb and a 514 relative-effort running day.
+11. Half-marathon conditions
+The series spans 13.8–22.2°C in the export observations; the chart pairs each run’s temperature and pace.
 
-9. HEAT TAX
-Across 49 weather-matched runs, pace above 22°C was about 34 sec/km slower than at 5–15°C. Descriptive, not causal.
+12. Top relative-effort routes
+The five highest relative-effort activities with recorded tracks; four are runs from the 2026 half-marathon block.
 
-10. RUNNING SHIFT
-2026 running distance reached 305 km by 2 August — 79% above all of 2025 — with seven half-marathon+ runs driving the change.
+13. Highest-effort activity
+20 June 2026: 17.3 km, effort 514 and 170 bpm average—highest relative effort in the archive.
+
+14. Longest ride
+05 Jul 2025: 238.5 km and 12:19 moving time—the archive distance record.
+
+15. Biggest climbing day
+20 Apr 2024: 1,448 metres climbed across 49.5 km.
+
+16. Repeated route #1
+Keszthelyi kör: 28 matched activities, 1,358.2 km total and 48.5 km per outing.
+
+17. Repeated route #2
+Repeated ride route 2: 25 matched activities, 268.4 km total and 10.7 km per outing.
+
+18. Repeated route #3
+Esti kis kör: 17 matched activities, 176.5 km total and 10.4 km per outing.
+
+19. Running in the heat
+Across 49 runs with weather data, pace slows from 6.19 min/km in cool conditions to 6.75 min/km at 22°C+; correlation r=0.31.
+
+20. Environmental context
+Weather is available for 635 archive activities; deployment adds Open-Meteo/CAMS activity-window matches, alongside clearly scoped traffic and air context.

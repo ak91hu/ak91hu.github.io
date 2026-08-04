@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import activityData from "./activity-data.json";
+import routeData from "./route-data.json";
+import environmentData from "./environment-data.json";
 
 type Activity = {
   id: string;
@@ -20,6 +22,8 @@ type CardKind = "lifetime" | "half-marathon" | "big-day" | "heat";
 type CardRatio = "portrait" | "landscape";
 
 const data = activityData;
+const routes = routeData;
+const environment = environmentData;
 const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 const oneDecimal = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
 
@@ -88,6 +92,19 @@ function MiniBars({ values, labels, accent = "lime" }: { values: number[]; label
         </div>
       ))}
     </div>
+  );
+}
+
+function RouteTrace({ path, label }: { path: number[][]; label: string }) {
+  const points = path.map(([x, y]) => `${5 + x * 90},${5 + y * 90}`).join(" ");
+  return (
+    <svg className="route-trace" viewBox="0 0 100 100" role="img" aria-label={label} preserveAspectRatio="xMidYMid meet">
+      <line x1="5" y1="50" x2="95" y2="50" />
+      <line x1="50" y1="5" x2="50" y2="95" />
+      <polyline points={points} />
+      <circle className="route-start" cx={5 + path[0][0] * 90} cy={5 + path[0][1] * 90} r="2" />
+      <circle className="route-finish" cx={5 + path.at(-1)![0] * 90} cy={5 + path.at(-1)![1] * 90} r="2.6" />
+    </svg>
   );
 }
 
@@ -301,16 +318,26 @@ export default function Dashboard() {
   const heatCost = hot?.pace_min_km && cool?.pace_min_km ? Math.round((hot.pace_min_km - cool.pace_min_km) * 60) : 0;
   const halfMarathons = data.half_marathons;
   const staticCards = [
-    ["01-four-years-in-motion.png", "Four years in motion"],
-    ["02-annual-distance-arc.png", "Annual distance arc"],
+    ["01-archive-summary.png", "Archive summary"],
+    ["02-year-by-year.png", "Year-by-year distance"],
     ["03-discipline-mix.png", "Discipline mix"],
-    ["04-half-marathon-era.png", "Half-marathon era"],
-    ["05-five-saturdays.png", "Five Saturdays"],
-    ["06-half-marathon-ledger.png", "Complete HM+ ledger"],
-    ["07-fastest-half-marathon.png", "Fastest half-marathon+"],
-    ["08-record-days.png", "Record days"],
-    ["09-heat-tax.png", "Heat tax"],
-    ["10-running-shift.png", "2026 running shift"],
+    ["04-running-transition.png", "Running transition"],
+    ["05-half-marathon-summary.png", "Half-marathon summary"],
+    ["06-half-marathon-routes.png", "Half-marathon route atlas"],
+    ["07-half-marathon-ledger.png", "Half-marathon ledger"],
+    ["08-five-saturday-block.png", "Five-Saturday block"],
+    ["09-fastest-half-marathon.png", "Fastest half marathon"],
+    ["10-pace-heart-rate.png", "Pace and heart rate"],
+    ["11-half-marathon-conditions.png", "Half-marathon conditions"],
+    ["12-top-effort-routes.png", "Top effort routes"],
+    ["13-highest-effort.png", "Highest-effort activity"],
+    ["14-longest-ride.png", "Longest ride"],
+    ["15-biggest-climb.png", "Biggest climbing day"],
+    ["16-most-repeated-route.png", "Most-repeated route"],
+    ["17-second-repeated-route.png", "Repeated route #2"],
+    ["18-third-repeated-route.png", "Repeated route #3"],
+    ["19-temperature-response.png", "Running in the heat"],
+    ["20-environmental-context.png", "Environmental context"],
   ];
 
   return (
@@ -319,6 +346,7 @@ export default function Dashboard() {
         <a className="brand" href="#top" aria-label="Movement Log home"><span>Á</span> MOVEMENT LOG</a>
         <nav aria-label="Dashboard sections">
           <a href="#half-marathons">Half marathons</a>
+          <a href="#routes">Routes</a>
           <a href="#progress">Progress</a>
           <a href="#conditions">Conditions</a>
           <a href="#activities">Activities</a>
@@ -329,9 +357,9 @@ export default function Dashboard() {
 
       <section className="hero" id="top">
         <div className="hero-copy">
-          <span className="eyebrow">7 half-marathon+ runs · Tatabánya, HU</span>
+          <span className="eyebrow">7 half-marathon-distance runs · 912 routes decoded</span>
           <h1>Four years<br />in motion.</h1>
-          <p className="hero-deck">A private, evidence-led view of Ákos’s cycling, running and hiking performance — with weather, air and traffic context.</p>
+          <p className="hero-deck">An evidence-led report on Ákos’s cycling, running and hiking performance—with route patterns, weather, air-quality and traffic context.</p>
           <div className="hero-proof">
             <span><i /> 929 activities verified</span>
             <span>Half-marathon era · May—Aug 2026</span>
@@ -400,6 +428,36 @@ export default function Dashboard() {
                 <em>{event.effort}</em>
               </div>
             ))}
+          </article>
+        </div>
+      </section>
+
+      <section className="section route-section" id="routes">
+        <SectionHeading kicker="Route analysis" title="Recorded shapes, compared consistently." note={`${routes.coverage.routes_parsed} of ${routes.coverage.activity_files} activity files decoded from GPX, TCX and FIT. Routes are normalized to equal canvases.`} />
+        <div className="route-overview">
+          <article className="route-atlas-panel">
+            <div className="panel-head"><h3>Half-marathon route atlas</h3><span>7 RECORDED TRACKS</span></div>
+            <div className="half-route-grid">
+              {routes.half_marathons.map((route) => (
+                <div className="route-tile" key={route.id}>
+                  <RouteTrace path={route.path} label={`Half-marathon route from ${formatDate(route.date)}`} />
+                  <strong>{formatDate(route.date, false)}</strong>
+                  <span>{oneDecimal.format(route.distance_km)} km · {formatPaceSeconds(route.pace_sec_km)}/km</span>
+                </div>
+              ))}
+            </div>
+          </article>
+          <article className="favorite-routes-panel">
+            <div className="panel-head"><h3>Favourites by repeat count</h3><span>SHAPE CLUSTERS</span></div>
+            <div className="favorite-route-grid">
+              {routes.favorite_routes.slice(0, 3).map((route) => (
+                <div className="favorite-route" key={route.rank}>
+                  <RouteTrace path={route.path} label={`${route.label}, repeated ${route.repeat_count} times`} />
+                  <div><span>#{route.rank}</span><strong>{route.label}</strong><p>{route.repeat_count} matched activities · {oneDecimal.format(route.total_distance_km)} km total</p></div>
+                </div>
+              ))}
+            </div>
+            <p className="method-note">A favourite is defined here by observed repeat frequency: same sport, similar distance, nearby start/end area and similar track shape.</p>
           </article>
         </div>
       </section>
@@ -501,11 +559,11 @@ export default function Dashboard() {
             <p className="method-note">Start-time comparison only; routes, stops and workout intent may explain part of the gap.</p>
           </article>
           <article className="context-card air-card">
-            <span className="eyebrow">Air · local snapshot</span>
-            <div className="air-values"><div><strong>{data.context.air_snapshot.pm25_ug_m3}</strong><span>PM2.5</span></div><div><strong>{data.context.air_snapshot.pm10_ug_m3}</strong><span>PM10</span></div></div>
-            <h3>Clean-air snapshot</h3>
-            <p>Tatabánya’s municipal monitor reported low particulate readings on 4 Aug 2026. This is current context, not reconstructed exposure for older activities.</p>
-            <a href={data.context.air_snapshot.source} target="_blank" rel="noreferrer">Municipal source ↗</a>
+            <span className="eyebrow">Weather + air · activity windows</span>
+            <div className="air-values"><div><strong>{environment.coverage.api_weather_activities}</strong><span>WEATHER</span></div><div><strong>{environment.coverage.api_air_quality_activities}</strong><span>AIR</span></div></div>
+            <h3>Route/time API matches</h3>
+            <p>Selected long runs are matched to hourly Open-Meteo weather and CAMS European air-quality grids during deployment. Modelled context is not a body-worn exposure measurement.</p>
+            <a href={environment.sources.air_quality} target="_blank" rel="noreferrer">Open-Meteo / CAMS method ↗</a>
           </article>
           <article className="context-card city-card">
             <span className="eyebrow">Traffic · regional benchmark</span>
@@ -526,7 +584,7 @@ export default function Dashboard() {
       </section>
 
       <section className="section activities-section" id="activities">
-        <SectionHeading kicker="Activity log" title="Every session, searchable." note="Aggregated metrics only. Exact GPS routes and home coordinates are deliberately excluded." />
+        <SectionHeading kicker="Activity log" title="Every session, searchable." note="Activity rows show performance metrics; the route section publishes normalized recorded shapes without latitude or longitude." />
         <div className="activity-tools">
           <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search activity name or sport…" aria-label="Search activities" />
           <span>Latest 12 matches</span>
@@ -547,7 +605,7 @@ export default function Dashboard() {
       </section>
 
       <section className="section share-section" id="share">
-        <SectionHeading kicker="Share studio" title="Ten cards, ready to post." note="Download a ready-made 1080×1350 PNG below, or create an extra custom-format card." />
+        <SectionHeading kicker="Downloadable report" title="Twenty performance cards." note="Each card is a 1080×1350 PNG with a fixed title zone, source-aware notes and data checked against the archive." />
         <div className="static-card-grid">
           {staticCards.map(([file, title], index) => (
             <article className="static-card" key={file}>
@@ -556,8 +614,6 @@ export default function Dashboard() {
             </article>
           ))}
         </div>
-        <SectionHeading kicker="Custom card" title="Make one more." note="Choose a finding and format; the generated PNG remains privacy-safe." />
-        <ShareStudio />
       </section>
 
       <section className="section methodology-section">
@@ -567,7 +623,7 @@ export default function Dashboard() {
         </div>
         <div className="method-copy">
           <p>Analysis covers 929 Strava activities from 19 Mar 2022 to 2 Aug 2026. Distances, moving time, elevation, heart rate, effort and 635 weather observations come from the supplied export.</p>
-          <p>Weather and start-time relationships are descriptive, not causal. Air-quality history is not activity-matched here because reliable exposure work needs exact time-to-grid matching. The dashboard includes no GPS traces, email address or home coordinate.</p>
+          <p>Weather and start-time relationships are descriptive, not causal. Selected activities are matched during deployment to hourly Open-Meteo weather and CAMS European air-quality grids using a coarse activity-area centroid. Route drawings preserve recorded geometry but are normalized; no latitude, longitude, email address or home coordinate is published.</p>
           <div className="source-links">
             <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noreferrer">CAMS / Open-Meteo coverage ↗</a>
             <a href="https://www.tatabanya.hu/aktualis-levegominosegi-adatok" target="_blank" rel="noreferrer">Tatabánya air monitor ↗</a>
@@ -578,7 +634,7 @@ export default function Dashboard() {
 
       <footer>
         <div className="brand"><span>Á</span> MOVEMENT LOG</div>
-        <p>Built from Ákos’s Strava archive · Private by default · Updated August 2026</p>
+        <p>Built from Ákos’s Strava archive · Route shapes normalized · Updated August 2026</p>
         <a href="#top">Back to top ↑</a>
       </footer>
     </main>

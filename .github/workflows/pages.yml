@@ -30,6 +30,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Match activities with weather and air-quality APIs
+        run: npm run enrich
+
       - name: Build and verify dashboard
         run: npm test
 

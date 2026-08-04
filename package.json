@@ -7,6 +7,8 @@
   },
   "scripts": {
     "dev": "vite",
+    "enrich": "node scripts/fetch_environment.mjs",
+    "enrich:offline": "node scripts/fetch_environment.mjs --offline",
     "cards": "node scripts/generate_cards.mjs",
     "build": "npm run cards && vite build && node scripts/make-portable.mjs && node scripts/stage-worker.mjs",
     "start": "vite preview",
