@@ -7,7 +7,7 @@
   },
   "scripts": {
     "fetch": "node scripts/fetch_strava.mjs",
-    "test": "node --test tests/"
+    "test": "node --test \"tests/*.test.mjs\""
   },
   "dependencies": {
     "sharp": "^0.34.5"
