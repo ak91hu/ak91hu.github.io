@@ -1,18 +1,23 @@
-name: Deploy dashboard to GitHub Pages
+name: Refresh Strava data and deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
+  schedule:
+    # Every 2 hours: new activities, plus the next batch of photos within the Strava API budget.
+    # If the fetch fails nothing is deployed, and the page hides data older than 12 hours.
+    - cron: '17 */2 * * *'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+  actions: write
   pages: write
   id-token: write
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -30,11 +35,34 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Match activities with weather and air-quality APIs
-        run: npm run enrich
+      - name: Fetch activities and the next batch of photos from Strava
+        env:
+          STRAVA_CLIENT_ID: ${{ secrets.STRAVA_CLIENT_ID }}
+          STRAVA_CLIENT_SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
+          STRAVA_REFRESH_TOKEN: ${{ secrets.STRAVA_REFRESH_TOKEN }}
+        run: node scripts/fetch_strava.mjs
 
-      - name: Build and verify dashboard
-        run: npm test
+      - name: Commit newly downloaded photos
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          mkdir -p public/photos
+          git add data/photos.json public/photos
+          if ! git diff --cached --quiet; then
+            git commit -m "Download Strava photos"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Keep the schedule enabled
+        # GitHub disables cron workflows after 60 days without commits; once every photo is in, runs stop committing.
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/pages.yml/enable"
+
+      - name: Test
+        run: npm test && test -s public/data.json
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -42,7 +70,7 @@ jobs:
       - name: Upload static site
         uses: actions/upload-pages-artifact@v4
         with:
-          path: dist/client
+          path: public
 
   deploy:
     environment:

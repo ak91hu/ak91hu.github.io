@@ -1,8 +1,24 @@
 # Ákos / Movement Log
 
-A data-led Strava performance dashboard generated from a personal export. It presents 929 activities from March 2022 through August 2026, with year and sport filters, normalized route analysis, record days, training-load trends, environmental context, and downloadable performance cards.
+A live dashboard of every Strava activity since 2022, published at <https://ak91hu.github.io/>. The menu also links to **Lap by Lap**, the PDF photo book, shown in a pdf.js viewer at `/lap-by-lap/`.
 
-The published route data preserves recorded track shapes on normalized canvases. It excludes latitude, longitude, email addresses, home coordinates, and uploaded media.
+## How it stays current
+
+`.github/workflows/pages.yml` runs every 2 hours, on every push to `main`, and on demand:
+
+1. `scripts/fetch_strava.mjs` refreshes the token and fetches every activity (about 6 API calls).
+2. It downloads photos for the next activities in the queue, newest first. It makes at most 40 photo calls per run (`PHOTO_REQUESTS_PER_RUN`) and stops early once Strava's 15-minute or daily read usage passes 80%, so the other dashboards that share the API app keep their headroom. Photos are resized to 1600 px and 480 px WebP with EXIF/GPS removed, then committed to `public/photos/`, with `data/photos.json` as the manifest. A complete backlog takes a few runs.
+3. It writes `public/data.json`, which is not committed, and the static `public/` folder is deployed to Pages.
+
+If the activity fetch fails, the deploy stops and the previous version stays online. The page shows when the data was last refreshed. It hides data older than 12 hours behind a warning and only shows it on request.
+
+### Privacy
+
+Private and "only me" activities are skipped, and their photos are deleted if an activity is made private later. Route shapes are normalised drawings with the first and last 300 m removed, so the site holds no coordinates.
+
+### Secrets
+
+Add these repository secrets: `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET` and `STRAVA_REFRESH_TOKEN` (scope `activity:read`).
 
 ## Run locally
 
@@ -10,41 +26,7 @@ Requires Node.js 22.13 or newer.
 
 ```bash
 npm install
-npm run dev
-```
-
-Open the local URL shown by Vite. Build and verify with:
-
-```bash
+STRAVA_CLIENT_ID=… STRAVA_CLIENT_SECRET=… STRAVA_REFRESH_TOKEN=… npm run fetch
+python -m http.server -d public 8000
 npm test
 ```
-
-The static client is written to `dist/client`; the Sites worker is written to `dist/server/index.js`.
-
-The production `dist/client/index.html` is self-contained, so it can also be opened directly by double-clicking it. Its static card images remain in the adjacent `cards` folder.
-
-## Performance cards
-
-Twenty 1080×1350 PNG cards are generated in `public/cards` and copied to `dist/client/cards` during the build. The set includes the full half-marathon series, seven real route traces, top-effort routes, record days, repeat-route rankings, weather analysis, and environmental context.
-
-Run `npm run cards` to regenerate them from the activity, route, and environment JSON files. Factual captions are in `public/cards/README.txt`.
-
-## GitHub Pages
-
-Push the `main` branch to `ak91hu/ak91hu.github.io`. The included GitHub Actions workflow refreshes the selected Open-Meteo/CAMS matches, builds, verifies, and publishes `dist/client` to the root GitHub Pages site.
-
-## Rebuild the analysis
-
-Python 3 is required. Pass the path to a Strava export ZIP:
-
-```bash
-python scripts/analyze_archive.py "C:\path\to\export.zip"
-```
-
-This regenerates `app/activity-data.json`. Route extraction is a separate deterministic step:
-
-```bash
-python scripts/extract_routes.py "C:\path\to\export.zip"
-```
-
-`npm run enrich` matches selected activity windows to Open-Meteo weather and CAMS European air-quality model grids. The deployment workflow runs it automatically. Modelled environmental values and regional traffic benchmarks are labeled as context, not direct exposure measurements.

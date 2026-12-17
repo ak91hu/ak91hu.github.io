@@ -1,27 +1,16 @@
 {
   "name": "akos-movement-log",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "engines": {
     "node": ">=22.13.0"
   },
   "scripts": {
-    "dev": "vite",
-    "enrich": "node scripts/fetch_environment.mjs",
-    "enrich:offline": "node scripts/fetch_environment.mjs --offline",
-    "cards": "node scripts/generate_cards.mjs",
-    "build": "npm run cards && vite build && node scripts/make-portable.mjs && node scripts/stage-worker.mjs",
-    "start": "vite preview",
-    "test": "npm run build && node --test tests/rendered-html.test.mjs"
+    "fetch": "node scripts/fetch_strava.mjs",
+    "test": "node --test tests/"
   },
   "dependencies": {
-    "react": "19.2.8",
-    "react-dom": "19.2.8"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-react": "6.0.4",
-    "sharp": "^0.34.5",
-    "vite": "8.1.5"
+    "sharp": "^0.34.5"
   },
   "type": "module"
 }
