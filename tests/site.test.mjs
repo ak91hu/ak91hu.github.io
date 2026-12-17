@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
-import { buildData, decodePolyline, photoQueue, routeShape } from "../scripts/fetch_strava.mjs";
+import { buildData, decodePolyline, photoQueue, rememberPhotoCounts, routeShape } from "../scripts/fetch_strava.mjs";
 
 const root = new URL("../", import.meta.url);
 
@@ -85,4 +85,13 @@ test("site pages are in place and the PDF stays under the Lap by Lap menu", asyn
   assert.doesNotThrow(() => new Function(js));
   await access(new URL("public/lap-by-lap/lap-by-lap.pdf", root));
   await access(new URL("public/lap-by-lap/pdfjs/web/viewer.html", root));
+});
+
+test("a page of zero photo counts from Strava does not drop known photos", () => {
+  const manifest = { 1: { seen: 0, n: 4, photos: [] } };
+  const zeroed = [activity({ id: 1, total_photo_count: 0 }), activity({ id: 2, total_photo_count: 3 })];
+  assert.equal(rememberPhotoCounts(zeroed, manifest), 1);
+  assert.equal(zeroed[0].total_photo_count, 4);
+  assert.equal(manifest[2].n, 3);
+  assert.deepEqual(photoQueue(zeroed, manifest).map((a) => a.id).sort(), [1, 2]);
 });

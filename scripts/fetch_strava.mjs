@@ -69,6 +69,19 @@ export function routeShape(polyline) {
 export const isVisible = (a) => !a.private && a.visibility !== "only_me";
 
 // Activities whose photos are missing or have grown since the last download, newest first.
+// Strava sometimes returns total_photo_count 0 for a whole page of the activity
+// list; keep the highest count ever seen so photos do not drop out of the queue.
+export function rememberPhotoCounts(activities, manifest) {
+  let restored = 0;
+  for (const a of activities) {
+    const known = manifest[a.id]?.n ?? 0;
+    const count = a.total_photo_count || 0;
+    if (count > known) (manifest[a.id] ??= { seen: 0, photos: [] }).n = count;
+    else if (known > count) { a.total_photo_count = known; restored++; }
+  }
+  return restored;
+}
+
 export function photoQueue(activities, manifest) {
   return activities
     .filter((a) => isVisible(a) && a.total_photo_count > 0 && (manifest[a.id]?.seen ?? 0) < a.total_photo_count)
@@ -205,7 +218,7 @@ async function downloadPhotos(token, activities, manifest) {
         console.warn(`photo ${p.unique_id} of ${a.id}: ${err.message}`);
       }
     }
-    manifest[a.id] = { seen: complete ? a.total_photo_count : 0, photos };
+    manifest[a.id] = { seen: complete ? a.total_photo_count : 0, n: a.total_photo_count, photos };
     saved += photos.length;
   }
   console.log(`Photos: ${requests} API calls, ${saved} saved, ${Math.max(0, queue.length - requests)} activities still queued; ` +
@@ -217,6 +230,8 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const activities = await fetchAll(token);
   if (activities.length === 0) throw new Error("Strava returned no activities; refusing to publish an empty dashboard.");
   const manifest = JSON.parse(await readFile(MANIFEST, "utf8").catch(() => "{}"));
+  const restored = rememberPhotoCounts(activities, manifest);
+  if (restored) console.warn(`Strava reported fewer photos than before for ${restored} activities; kept the earlier counts.`);
   await downloadPhotos(token, activities, manifest);
   await mkdir(dirname(MANIFEST), { recursive: true });
   await writeFile(MANIFEST, `${JSON.stringify(manifest, null, 1)}\n`);
