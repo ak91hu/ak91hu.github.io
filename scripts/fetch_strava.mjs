@@ -171,8 +171,8 @@ async function savePhoto(activityId, photo) {
   const dir = join(PHOTO_DIR, String(activityId));
   await mkdir(dir, { recursive: true });
   // sharp drops EXIF (including GPS) unless asked to keep it.
-  const full = await sharp(input).rotate().resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true })
-    .webp({ quality: 74 }).toFile(join(dir, `${id}.webp`));
+  const full = await sharp(input).rotate().resize({ width: 1280, height: 1280, fit: "inside", withoutEnlargement: true })
+    .webp({ quality: 64 }).toFile(join(dir, `${id}.webp`));
   await sharp(input).rotate().resize({ width: 480, height: 480, fit: "inside", withoutEnlargement: true })
     .webp({ quality: 70 }).toFile(join(dir, `${id}-t.webp`));
   return { id, w: full.width, h: full.height, ...(photo.caption ? { c: photo.caption } : {}) };
