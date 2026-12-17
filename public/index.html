@@ -3,44 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ákos / Movement Log</title>
-  <meta name="description" content="Minden kör, túra és futás 2022 óta, folyamatosan frissülő Strava-adatokból.">
+  <title>Ákos / Mozgásnapló</title>
+  <meta name="description" content="Minden bringázás, futás és túra 2022 óta, a Stravából kétóránként frissítve.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#2e6b4e">
+  <link rel="alternate" hreflang="hu" href="https://ak91hu.github.io/">
+  <link rel="alternate" hreflang="en" href="https://ak91hu.github.io/?lang=en">
   <link rel="stylesheet" href="app.css">
 </head>
 <body>
   <header class="top">
     <div class="wrap top-in">
-      <a class="brand" href="./">Ákos <span>/ Movement Log</span></a>
-      <nav class="menu" aria-label="Menü">
-        <a href="#attekintes">Áttekintés</a>
-        <a href="#naptar">Naptár</a>
-        <a href="#fotok">Fotók</a>
-        <a href="#aktivitasok">Aktivitások</a>
-        <a href="#utvonalak">Útvonalak</a>
+      <a class="brand" href="./">Ákos <span data-i18n="brand">/ Mozgásnapló</span></a>
+      <nav class="menu" data-i18n-label="nav">
+        <a href="#attekintes" data-i18n="navOverview">Áttekintés</a>
+        <a href="#naptar" data-i18n="navCalendar">Naptár</a>
+        <a href="#fotok" data-i18n="navPhotos">Fotók</a>
+        <a href="#aktivitasok" data-i18n="navActivities">Tevékenységek</a>
+        <a href="#utvonalak" data-i18n="navRoutes">Útvonalak</a>
         <a href="lap-by-lap/" class="pdf">Lap by Lap (PDF)</a>
       </nav>
+      <div class="lang" role="group" data-i18n-label="language">
+        <a href="?lang=hu" hreflang="hu" lang="hu" data-lang="hu">HU</a>
+        <a href="?lang=en" hreflang="en" lang="en" data-lang="en">EN</a>
+      </div>
     </div>
   </header>
 
   <section class="hero">
     <div class="wrap">
-      <p class="kicker">Strava · <span id="span">élő adatok</span></p>
-      <h1>Movement Log</h1>
-      <p class="fresh" id="fresh" role="status">Adatok betöltése…</p>
+      <p class="kicker">Strava · <span id="span"></span></p>
+      <h1 data-i18n="title">Mozgásnapló</h1>
+      <p class="fresh" id="fresh" role="status" data-i18n="loading">Betöltés…</p>
     </div>
   </section>
 
   <div class="banner" id="banner" hidden></div>
 
   <main class="wrap" id="app" hidden>
-    <div class="filters" aria-label="Szűrők">
-      <div class="chips" id="years" role="group" aria-label="Év"></div>
-      <div class="chips" id="sports" role="group" aria-label="Sportág"></div>
+    <div class="filters" data-i18n-label="filters">
+      <div class="chips" id="years" role="group" data-i18n-label="year"></div>
+      <div class="chips" id="sports" role="group" data-i18n-label="sport"></div>
     </div>
 
     <section id="attekintes" aria-labelledby="h-kpi">
-      <h2 id="h-kpi" class="sr">Összesítés</h2>
+      <h2 id="h-kpi" class="sr" data-i18n="summary">Összesítés</h2>
       <div class="kpis" id="kpis"></div>
       <p class="ytd" id="ytd"></p>
     </section>
@@ -48,90 +57,91 @@
     <section class="grid2">
       <div class="card">
         <div class="card-head">
-          <h2 id="month-title">Havonta</h2>
-          <div class="seg" role="group" aria-label="Mérték">
+          <h2 id="month-title"></h2>
+          <div class="seg" role="group" data-i18n-label="metric">
             <button type="button" data-metric="km" aria-pressed="true">km</button>
-            <button type="button" data-metric="h" aria-pressed="false">óra</button>
+            <button type="button" data-metric="h" aria-pressed="false" data-i18n="hours">óra</button>
           </div>
         </div>
         <div id="months" class="chart"></div>
-        <details class="tableview"><summary>Táblázatként</summary><div id="months-table"></div></details>
+        <details class="tableview"><summary data-i18n="asTable">Táblázatos nézet</summary><div id="months-table"></div></details>
       </div>
       <div class="card">
-        <h2>Sportágak</h2>
+        <h2 data-i18n="sports">Sportágak</h2>
         <div id="sport-table"></div>
       </div>
     </section>
 
     <section class="card" id="naptar">
       <div class="card-head">
-        <h2 id="cal-title">Edzésnaptár</h2>
-        <div class="legend" aria-hidden="true">kevesebb <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l5"></i> több mozgásidő</div>
+        <h2 id="cal-title"></h2>
+        <div class="legend" aria-hidden="true"><span data-i18n="less">kevesebb</span> <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l5"></i> <span data-i18n="more">több</span></div>
       </div>
       <div id="calendar" class="calendar"></div>
     </section>
 
     <section class="grid2">
       <div class="card">
-        <h2>Rekordok</h2>
+        <h2 data-i18n="records">Rekordok</h2>
         <ul class="records" id="records"></ul>
       </div>
       <div class="card">
-        <h2>Legutóbbiak</h2>
+        <h2 data-i18n="recent">Legutóbbi tevékenységek</h2>
         <ul class="recent" id="recent"></ul>
       </div>
     </section>
 
     <section class="card" id="fotok">
       <div class="card-head">
-        <h2>Fotók <span class="count" id="photo-count"></span></h2>
+        <h2><span data-i18n="photos">Fotók</span> <span class="count" id="photo-count"></span></h2>
         <span class="note" id="photo-progress"></span>
       </div>
       <div class="photos" id="photos"></div>
-      <button type="button" class="more" id="more-photos" hidden>További fotók</button>
+      <button type="button" class="more" id="more-photos" hidden data-i18n="morePhotos">Több fotó</button>
     </section>
 
     <section class="card" id="aktivitasok">
       <div class="card-head">
-        <h2>Minden aktivitás <span class="count" id="table-count"></span></h2>
-        <input type="search" id="search" placeholder="Keresés a címekben…" aria-label="Keresés a címekben">
+        <h2><span data-i18n="allActivities">Összes tevékenység</span> <span class="count" id="table-count"></span></h2>
+        <input type="search" id="search" data-i18n-placeholder="search">
       </div>
       <div class="table-wrap">
         <table class="acts">
           <thead><tr>
-            <th data-sort="d" aria-sort="descending">Dátum</th>
-            <th data-sort="n">Cím</th>
-            <th data-sort="t">Sportág</th>
-            <th data-sort="km" class="num">Táv</th>
-            <th data-sort="mt" class="num">Idő</th>
-            <th data-sort="el" class="num">Szint</th>
-            <th data-sort="sp" class="num">Tempó</th>
+            <th class="vis"><span class="sr" data-i18n="picture">Kép</span></th>
+            <th data-sort="d" aria-sort="descending" data-i18n="colDate">Dátum</th>
+            <th data-sort="n" data-i18n="colName">Név</th>
+            <th data-sort="t" data-i18n="colSport">Sport</th>
+            <th data-sort="km" class="num" data-i18n="colDist">Táv</th>
+            <th data-sort="mt" class="num" data-i18n="colTime">Idő</th>
+            <th data-sort="el" class="num" data-i18n="colElev">Szint</th>
+            <th data-sort="sp" class="num" data-i18n="colPace">Tempó</th>
           </tr></thead>
           <tbody id="rows"></tbody>
         </table>
       </div>
-      <button type="button" class="more" id="more" hidden>Továbbiak</button>
+      <button type="button" class="more" id="more" hidden></button>
     </section>
 
     <section class="card" id="utvonalak">
-      <h2>Minden útvonal <span class="count" id="route-count"></span></h2>
-      <p class="note">Időrendben. A rajtot és a célt 300 m-en adatvédelmi okból levágtuk; koordinátát az oldal nem tartalmaz.</p>
+      <h2><span data-i18n="allRoutes">Összes útvonal</span> <span class="count" id="route-count"></span></h2>
+      <p class="note" data-i18n="routesNote"></p>
       <div class="routes" id="routes"></div>
     </section>
   </main>
 
   <footer class="wrap foot">
-    <p>Forrás: Strava API, kétóránként automatikusan frissítve. A teljes fotókönyv: <a href="lap-by-lap/">Lap by Lap (PDF)</a>.</p>
+    <p><span data-i18n="footer"></span> <a href="lap-by-lap/">Lap by Lap (PDF)</a>.</p>
   </footer>
 
-  <dialog class="viewer" id="viewer" aria-label="Fotó">
-    <button type="button" class="vclose" id="vclose" aria-label="Bezárás">×</button>
-    <button type="button" class="vnav vprev" id="vprev" aria-label="Előző fotó">‹</button>
+  <dialog class="viewer" id="viewer" data-i18n-label="photo">
+    <button type="button" class="vclose" id="vclose" data-i18n-label="close">×</button>
+    <button type="button" class="vnav vprev" id="vprev" data-i18n-label="prevPhoto">‹</button>
     <figure>
       <img id="vimg" alt="">
       <figcaption id="vcap"></figcaption>
     </figure>
-    <button type="button" class="vnav vnext" id="vnext" aria-label="Következő fotó">›</button>
+    <button type="button" class="vnav vnext" id="vnext" data-i18n-label="nextPhoto">›</button>
   </dialog>
 
   <div class="tip" id="tip" role="tooltip" hidden></div>

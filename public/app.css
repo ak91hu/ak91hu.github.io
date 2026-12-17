@@ -158,10 +158,6 @@ section { margin-top: 18px; }
 .recent li:first-child a { border-top: 0; }
 .recent .rname { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .recent .rmeta { font-size: 12px; color: var(--ink-2); }
-.shape, .thumb { width: 52px; height: 52px; background: var(--bg); border-radius: 6px; }
-.shape { padding: 5px; }
-.thumb { object-fit: cover; display: block; }
-.shape path { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 
 .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; }
 .photos button { padding: 0; border: 0; background: var(--bg); border-radius: 6px; overflow: hidden; aspect-ratio: 4 / 3; position: relative; }
@@ -203,3 +199,17 @@ input[type="search"] { border: 1px solid var(--line); background: var(--bg); col
 
 .tip { position: fixed; z-index: 10; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 12px; line-height: 1.4; padding: 6px 9px; border-radius: 6px; max-width: 260px; }
 .foot { padding: 28px 20px 40px; color: var(--ink-2); font-size: 13px; }
+
+.lang { display: flex; gap: 2px; font-size: 12px; }
+.lang a { text-decoration: none; padding: 4px 7px; border-radius: 6px; color: var(--ink-2); border: 1px solid transparent; }
+.lang a[aria-current] { color: var(--ink); border-color: var(--line); background: var(--card); font-weight: 650; }
+.vis-img { width: 52px; height: 52px; border-radius: 6px; background: var(--bg); display: block; flex: none; }
+img.vis-img { object-fit: cover; }
+svg.vis-img { padding: 5px; }
+.vis-img.icon { padding: 12px; color: var(--ink-2); }
+.vis-img path, .vis-img circle { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.vis-img.icon path, .vis-img.icon circle { stroke: var(--ink-2); }
+.acts td.vis, .acts th.vis { width: 40px; padding: 3px 4px 3px 0; }
+.acts .vis-img { width: 34px; height: 34px; border-radius: 5px; }
+.acts svg.vis-img { padding: 3px; }
+.acts .vis-img.icon { padding: 8px; }
